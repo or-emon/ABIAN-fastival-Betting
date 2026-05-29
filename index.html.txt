@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ABIAN Festival 2026</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(to bottom, #0b1a2f, #000);
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    margin: 20px;
+}
+
+.container {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+}
+
+.side {
+    width: 30%;
+}
+
+.match {
+    margin: 15px 0;
+}
+
+.team {
+    background: #1e3a5f;
+    padding: 10px;
+    margin: 5px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.team:hover {
+    background: #2d5fa4;
+}
+
+.winner {
+    background: green !important;
+}
+
+.center {
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.final-box {
+    background: #222;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+button {
+    padding: 10px 20px;
+    margin-top: 10px;
+    border: none;
+    background: gold;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: orange;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🏆 ABIAN Festival 2026 - Betting</h1>
+
+<div class="container">
+
+    <!-- LEFT SIDE -->
+    <div class="side" id="leftSide"></div>
+
+    <!-- FINAL -->
+    <div class="center">
+        <div class="final-box">
+            <h2>FINAL</h2>
+            <div id="final1" class="team">---</div>
+            <div id="final2" class="team">---</div>
+            <button onclick="pickChampion()">Pick Champion</button>
+            <h2 id="champion"></h2>
+        </div>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="side" id="rightSide"></div>
+
+</div>
+
+<script>
+
+// Years list (ABIAN added automatically)
+let leftYears = [1993,1997,1999,2002,2000,2001,1991,1992,2003,2010,2004,2009,2006,2007,2005,2008];
+let rightYears = [2011,2018,2012,2017,2013,2014,2015,2016,2021,2023,2025,2026,2019,2022,2020,2024];
+
+// Generate UI
+function generateTeams(containerId, years){
+    let container = document.getElementById(containerId);
+
+    years.forEach(year => {
+        let div = document.createElement("div");
+        div.className = "team";
+        div.innerText = "ABIAN " + year;
+
+        div.onclick = function(){
+            selectWinner(div, containerId);
+        }
+
+        container.appendChild(div);
+    });
+}
+
+// Select winner
+function selectWinner(team, side){
+    let teams = document.querySelectorAll("#"+side+" .team");
+
+    teams.forEach(t => t.classList.remove("winner"));
+    team.classList.add("winner");
+
+    updateFinal();
+}
+
+// Update final
+function updateFinal(){
+    let leftWinner = document.querySelector("#leftSide .winner");
+    let rightWinner = document.querySelector("#rightSide .winner");
+
+    if(leftWinner)
+        document.getElementById("final1").innerText = leftWinner.innerText;
+
+    if(rightWinner)
+        document.getElementById("final2").innerText = rightWinner.innerText;
+}
+
+// Champion pick
+function pickChampion(){
+    let f1 = document.getElementById("final1").innerText;
+    let f2 = document.getElementById("final2").innerText;
+
+    if(f1 === "---" || f2 === "---"){
+        alert("আগে দুইটা winner select করো!");
+        return;
+    }
+
+    let champ = Math.random() > 0.5 ? f1 : f2;
+    document.getElementById("champion").innerText = "🏆 Champion: " + champ;
+}
+
+// Init
+generateTeams("leftSide", leftYears);
+generateTeams("rightSide", rightYears);
+
+</script>
+
+</body>
+</html>
